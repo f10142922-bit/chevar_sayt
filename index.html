@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tikuvchilik Sexi - Bosh Sahifa</title>
+    
+    <!-- Font Awesome Ikonkalar kutubxonasi -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Xabar yuborilgandan keyin chiqadigan oyna -->
+    <div id="success-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <div id="confetti-container"></div>
+            <h2>Rahmat!</h2>
+            <p>Xabaringiz muvaffaqiyatli yuborildi. Tez orada siz bilan bog'lanamiz!</p> 
+            <button id="close-modal" class="btn">Ajoyib!</button>
+        </div>
+    </div>
+
+    <!-- Header: Saytning yuqori qismi (menyular) -->
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">Chevar.uz</a>
+            <ul>
+                <li class="active"><a href="index.html">Bosh sahifa</a></li>
+                <li><a href="xizmatlar.html">Xizmatlar</a></li>
+                <li><a href="galereya.html">Galereya</a></li>
+                <li><a href="aloqa.html">Aloqa</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section: Asosiy banner -->
+    <section class="hero">
+        <div class="hero-content container">
+            <h1>Orzuyingizdagi liboslarni biz bilan yarating</h1>
+            <p>Yuqori sifatli matolar, professional chevarlar va beqiyos dizayn.</p>
+            <a href="xizmatlar.html" class="btn"><i class="fa-solid fa-cart-shopping"></i> Buyurtma berish</a>
+        </div>
+    </section>
+
+    <!-- Services Section: Xizmatlar bo'limi -->
+    <section class="services container">
+        <h2 class="animate-on-scroll fade-in-up">Bizning Xizmatlarimiz</h2>
+        <div class="service-cards">
+            <div class="card animate-on-scroll zoom-in">
+                <img src="https://img.icons8.com/ios/100/000000/sewing-machine.png" alt="Kiyim tikish ikonasi">
+                <h3>Individual Tikuv</h3>
+                <p>Sizning o'lchamingiz va didingizga mos noyob liboslar.</p>
+            </div>
+            <a href="aloqa.html?xizmat=tamirlash" class="card-link">
+                <div class="card animate-on-scroll zoom-in delay-1">
+                    <img src="https://img.icons8.com/ios/100/000000/scissors.png" alt="Ta'mirlash ikonasi">
+                    <h3>Kiyimlarni Ta'mirlash</h3>
+                    <p>Sevimli kiyimlaringizga yangi hayot baxsh etamiz.</p>
+                </div>
+            </a>
+            <div class="card animate-on-scroll zoom-in delay-2">
+                <img src="https://img.icons8.com/ios/100/000000/fashion-designer.png" alt="Dizayn ikonasi">
+                <h3>Dizayner Maslahati</h3>
+                <p>Professional dizaynerlarimiz bilan o'z uslubingizni yarating.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Teaser: Galereyadan namunalar -->
+    <section class="gallery-teaser">
+        <h2 class="animate-on-scroll fade-in-up">Bizning Ishlarimizdan Namunalar</h2>
+        <div class="gallery-images container">
+            <!-- O'zingizning rasmlaringizni shu yerga qo'ying -->
+            <img src="images/libos1.jpg" alt="Tikilgan libos 1" class="animate-on-scroll zoom-in">
+            <img src="images/libos2.jpg" alt="Tikilgan libos 2" class="animate-on-scroll zoom-in delay-1">
+            <img src="images/libos3.jpg" alt="Tikilgan libos 3" class="animate-on-scroll zoom-in delay-2">
+        </div>
+        <a href="galereya.html" class="btn"><i class="fa-solid fa-images"></i> Barcha ishlarni ko'rish</a>
+    </section>
+
+    <!-- Footer: Saytning quyi qismi -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Chevar.uz. Barcha huquqlar himoyalangan.</p>
+            <p>Manzil: Toshkent sh., Chilonzor tumani, 1-kvartal</p>
+            <p>Telefon: +998 90 123 45 67</p>
+        </div>
+    </footer>
+
+    <script>
+        // Bu skript "salomlashuv" oynasini va konfetti effektini boshqaradi
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const modal = document.getElementById('success-modal');
+            const closeModalBtn = document.getElementById('close-modal');
+            const confettiContainer = document.getElementById('confetti-container');
+
+            function showSuccessModal() {
+                modal.style.display = 'flex';
+                // Konfetti yaratish
+                for (let i = 0; i < 100; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti');
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.animationDuration = Math.random() * 3 + 2 + 's';
+                    confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                    confettiContainer.appendChild(confetti);
+                }
+                // URL manzilini tozalash
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+
+            function hideSuccessModal() {
+                modal.style.display = 'none';
+                confettiContainer.innerHTML = ''; // Konfettini tozalash
+            }
+
+            // Agar URL'da ?status=success bo'lsa, oynani ko'rsatish
+            if (urlParams.get('status') === 'success') {
+                showSuccessModal();
+            }
+
+            // Tugmani bosganda oynani yopish
+            if (closeModalBtn) {
+                closeModalBtn.addEventListener('click', hideSuccessModal);
+            }
+
+            // Oynadan tashqarini bosganda yopish
+            modal.addEventListener('click', function(event) {
+                if (event.target === modal) {
+                    hideSuccessModal();
+                }
+            });
+        });
+
+        // Scroll Animation Logic
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        const animatedElements = document.querySelectorAll('.animate-on-scroll');
+        animatedElements.forEach((el) => observer.observe(el));
+
+    </script>
+</body>
+</html>

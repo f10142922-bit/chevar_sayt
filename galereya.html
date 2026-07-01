@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galereya - Chevar.uz</title>
+    <!-- Font Awesome Ikonkalar kutubxonasi -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">Chevar.uz</a>
+            <ul>
+                <li><a href="index.html">Bosh sahifa</a></li>
+                <li><a href="xizmatlar.html">Xizmatlar</a></li>
+                <li class="active"><a href="galereya.html">Galereya</a></li>
+                <li><a href="aloqa.html">Aloqa</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Sahifa sarlavhasi -->
+        <section class="page-header">
+            <h1>Bizning Ishlarimiz</h1>
+        </section>
+
+        <!-- Galereya -->
+        <section class="gallery-grid container">
+            <img src="images/libos1.jpg" alt="Tikilgan libos 1" class="animate-on-scroll zoom-in">
+            <img src="images/libos2.jpg" alt="Tikilgan libos 2" class="animate-on-scroll zoom-in delay-1">
+            <img src="images/libos3.jpg" alt="Tikilgan libos 3" class="animate-on-scroll zoom-in delay-2">
+            <img src="https://images.unsplash.com/photo-1585487008397-357c459a8e89?q=80&w=1887&auto=format&fit=crop" alt="Tikilgan libos 4" class="animate-on-scroll zoom-in">
+            <img src="https://images.unsplash.com/photo-1594650353903-3a25a4a62452?q=80&w=1887&auto=format&fit=crop" alt="Tikilgan libos 5" class="animate-on-scroll zoom-in delay-1">
+            <img src="https://images.unsplash.com/photo-1572804013427-4d7ca7268217?q=80&w=1965&auto=format&fit=crop" alt="Tikilgan libos 6" class="animate-on-scroll zoom-in delay-2">
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Chevar.uz. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Animation Logic
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        const animatedElements = document.querySelectorAll('.animate-on-scroll');
+        animatedElements.forEach((el) => observer.observe(el));
+
+        // Tugmalar uchun Ripple (to'lqin) effekti
+        const buttons = document.querySelectorAll('.btn');
+        buttons.forEach(button => {
+            button.addEventListener('click', function (e) {
+                // Faqat chap tugma bosilishini tekshirish
+                if (e.button !== 0) return;
+
+                const rect = e.target.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                const ripples = document.createElement('span');
+                ripples.classList.add('ripple');
+                ripples.style.left = x + 'px';
+                ripples.style.top = y + 'px';
+                
+                this.appendChild(ripples);
+
+                setTimeout(() => {
+                    ripples.remove();
+                }, 600);
+            });
+        });
+    </script>
+</body>
+</html>

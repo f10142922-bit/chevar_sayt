@@ -1,0 +1,594 @@
+/* ========================================
+   CSS O'zgaruvchilari (Variables)
+   ======================================== */
+/* Qora dizayn uchun ranglar palitrasi */
+:root {
+    --primary-color: #d1a9d1; /* Ochroq siyohrang */
+    --primary-color-dark: #c896c8;
+    --secondary-color: #e6cba8; /* Oltinrang tus */
+    --text-color: #e0e1e2; /* Och kulrang matn */
+    --bg-color: #121212; /* Asosiy qora fon */
+    --surface-color: #1e1e1e; /* Bo'limlar uchun fon */
+    --card-color: #2a2a2a; /* Kartochkalar uchun fon */
+    --header-height: 70px;
+    --border-radius: 8px;
+}
+
+/* Umumiy uslublar */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+h1, h2, h3 {
+    font-weight: 600;
+}
+
+/* ========================================
+   Animatsiyalar
+   ======================================== */
+/* Animatsiya uchun elementlarning boshlang'ich holati */
+.animate-on-scroll {
+    opacity: 0;
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* Har xil animatsiya turlari */
+.fade-in-up {
+    transform: translateY(50px);
+}
+.slide-in-left {
+    transform: translateX(-100px);
+}
+.slide-in-right {
+    transform: translateX(100px);
+}
+.zoom-in {
+    transform: scale(0.9);
+}
+
+/* JavaScript tomonidan 'visible' klassi qo'shilgandagi yakuniy holat */
+.animate-on-scroll.visible {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+}
+
+/* Animatsiyalar uchun kichik kechikishlar */
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.3s; }
+
+/* Header va Navigatsiya */
+header {
+    background: var(--surface-color);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: var(--header-height);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--secondary-color);
+    text-decoration: none;
+}
+
+header ul {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+
+header ul li {
+    margin-left: 25px;
+}
+
+header ul li a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+header ul li a:hover {
+    color: var(--primary-color);
+}
+
+/* Aktiv menyu uchun uslub */
+header ul li.active a {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+/* Hero Section */
+.hero {
+    background-size: cover;
+    background-position: center;
+    height: 80vh;
+    animation: changeBackground 20s linear infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    position: relative; /* Orqa fon animatsiyasi uchun */
+    overflow: hidden; /* Orqa fon animatsiyasi uchun */
+}
+
+@keyframes changeBackground {
+    0%, 100% {
+        background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1620799140408-edc6d5f9650d?q=80&w=1972&auto=format&fit=crop');
+    }
+    25% {
+        background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1599360142334-003a451095b3?q=80&w=1932&auto=format&fit=crop');
+    }
+    50% {
+        background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1591233335836-84f74553a63f?q=80&w=2070&auto=format&fit=crop');
+    }
+    75% {
+        background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1588624234539-10015593d6b5?q=80&w=2070&auto=format&fit=crop');
+    }
+}
+
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--primary-color);
+    color: #fff;
+    padding: 12px 25px;
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    border: none;
+    cursor: pointer;
+    position: relative; /* Ripple effekti uchun */
+    overflow: hidden; /* Ripple effekti uchun */
+    display: inline-flex; /* Ikonka va matnni bir qatorga joylash uchun */
+    align-items: center; /* Ikonka va matnni vertikal tekislash */
+    justify-content: center; /* Markazga joylash */
+    gap: 8px; /* Ikonka va matn orasidagi masofa */
+}
+
+.btn:hover {
+    background: var(--primary-color-dark);
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(-1px) scale(0.98);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.btn:focus-visible {
+    outline: 2px solid var(--primary-color-dark);
+    outline-offset: 2px;
+}
+
+/* Services Section */
+.services {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.services h2 {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+}
+
+.service-cards {
+    display: flex;
+    justify-content: space-around;
+    gap: 30px;
+    flex-wrap: wrap; /* Mobil qurilmalar uchun */
+}
+
+.card {
+    background: var(--card-color);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    flex-basis: 30%; /* 3ta kartochka sig'ishi uchun */
+    min-width: 280px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card img {
+    width: 70px;
+    height: 70px;
+    margin-bottom: 15px;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* Gallery Teaser */
+.gallery-teaser {
+    padding: 60px 0;
+    background: var(--surface-color);
+    text-align: center;
+}
+
+.gallery-teaser h2 {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+}
+
+.gallery-images {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.gallery-images img {
+    width: 100%;
+    max-width: 300px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: var(--border-radius);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+
+/* Footer */
+footer {
+    background: var(--surface-color);
+    color: #fff;
+    text-align: center;
+    padding: 30px 0;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+/* Mobil qurilmalar uchun moslashuv */
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 2.2rem;
+    }
+    
+    header nav {
+        flex-direction: column;
+        height: auto;
+        padding: 15px 0;
+    }
+
+    header ul {
+        margin-top: 15px;
+    }
+
+    header ul li {
+        margin: 0 10px;
+    }
+}
+
+/* Ichki sahifalar uchun umumiy uslub */
+.page-header {
+    background: var(--surface-color);
+    padding: 40px 0;
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.page-header h1 {
+    font-size: 2.8rem;
+    color: var(--text-color);
+}
+
+/* Aloqa sahifasi uchun uslublar */
+.contact-section {
+    display: flex;
+    gap: 40px;
+    padding-bottom: 60px;
+    flex-wrap: wrap;
+}
+
+.contact-info, .contact-form {
+    flex: 1;
+    min-width: 300px;
+}
+
+.contact-info h3 {
+    margin-top: 0;
+    font-size: 1.5rem;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.contact-info p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.contact-info strong {
+    color: var(--secondary-color);
+}
+
+.contact-form .form-group {
+    margin-bottom: 20px;
+}
+
+.contact-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.contact-form input,
+.contact-form textarea,
+.contact-form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #444;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    background-color: var(--surface-color);
+    color: var(--text-color);
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus,
+.contact-form select:focus {
+    outline: 2px solid var(--primary-color);
+    border-color: transparent;
+}
+
+/* Xizmatlar sahifasi uchun uslublar */
+.detailed-services .intro-text {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #666;
+    max-width: 800px;
+    margin: 0 auto 50px auto;
+}
+
+.service-item {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    margin-bottom: 50px;
+    background: var(--card-color);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+}
+
+/* Har ikkinchi element uchun rasm va matn joyini almashtirish */
+.service-item:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.service-item-img {
+    flex: 1;
+    max-width: 40%;
+}
+
+.service-item-img img {
+    width: 100%;
+    border-radius: var(--border-radius);
+    height: auto;
+}
+
+.service-item-content {
+    flex: 1;
+}
+
+.service-item-content h3 {
+    font-size: 2rem;
+    color: var(--secondary-color);
+}
+
+/* Galereya sahifasi uchun uslublar */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    padding-bottom: 60px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: var(--border-radius);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.03);
+}
+
+/* Bosh sahifadagi bosiladigan kartochka uchun */
+.card-link {
+    text-decoration: none;
+}
+
+/* ========================================
+   Mahsulotlar Katalogi Uslublari
+   ======================================== */
+.product-catalog .intro-text {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #aaa;
+    max-width: 800px;
+    margin: 0 auto 60px auto;
+}
+
+.product-category {
+    margin-bottom: 60px;
+}
+
+.product-category h2 {
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 15px;
+    margin-bottom: 40px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.product-card {
+    background: var(--card-color);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+}
+
+.product-card img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+}
+
+.product-info {
+    padding: 20px;
+}
+
+.product-info h3 {
+    margin-top: 0;
+    font-size: 1.4rem;
+}
+
+.product-info .price {
+    font-size: 1.2rem;
+    color: var(--secondary-color);
+    font-weight: bold;
+    margin: 10px 0 20px 0;
+}
+
+/* ========================================
+   Muvaffaqiyatli Xabar Oynasi (Modal)
+   ======================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background-color: var(--surface-color);
+    padding: 40px;
+    border-radius: var(--border-radius);
+    text-align: center;
+    position: relative;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    animation: fadeInUp 0.5s ease-out;
+}
+
+.modal-content h2 {
+    color: var(--secondary-color);
+    font-size: 2.5rem;
+    margin-top: 0;
+}
+
+.modal-content p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+}
+
+.modal-content .btn {
+    color: var(--text-color);
+    background-color: var(--primary-color-dark);
+}
+
+/* ========================================
+   Konfetti (Salyut) Animatsiyasi
+   ======================================== */
+#confetti-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #f00;
+    top: -20px;
+    opacity: 0.7;
+    animation: fall 4s linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ========================================
+   Hero Section uchun orqa fon animatsiyasi
+   ======================================== */
+
+
+/* ========================================
+   (Eski Ripple effekti olib tashlandi)
+   ======================================== */

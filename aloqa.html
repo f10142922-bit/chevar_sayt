@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aloqa - Chevar.uz</title>
+    <!-- Font Awesome Ikonkalar kutubxonasi -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header: Saytning yuqori qismi (menyular) -->
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">Chevar.uz</a>
+            <ul>
+                <li><a href="index.html">Bosh sahifa</a></li>
+                <li><a href="xizmatlar.html">Xizmatlar</a></li>
+                <li><a href="galereya.html">Galereya</a></li>
+                <li class="active"><a href="aloqa.html">Aloqa</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Sahifa sarlavhasi -->
+        <section class="page-header">
+            <h1>Biz bilan bog'laning</h1>
+        </section>
+
+        <!-- Aloqa bo'limi -->
+        <section class="contact-section container">
+            
+            <!-- Chap taraf: Ma'lumotlar -->
+            <div class="contact-info animate-on-scroll slide-in-left">
+                <h3>Bizning ma'lumotlarimiz</h3>
+                <p>
+                    <strong>Manzil:</strong><br>
+                    Toshkent sh., Chilonzor tumani, 1-kvartal, 15-uy
+                </p>
+                <p>
+                    <strong>Telefon:</strong><br>
+                    +998 90 123 45 67
+                </p>
+                <p>
+                    <strong>Email:</strong><br>
+                    info@chevar.uz
+                </p>
+                <p>
+                    <strong>Ish vaqti:</strong><br>
+                    Dushanba - Shanba, 09:00 - 19:00
+                </p>
+            </div>
+
+            <!-- O'ng taraf: Aloqa formasi -->
+            <div class="contact-form animate-on-scroll slide-in-right delay-1">
+                <h3>Savol yoki takliflaringiz bormi?</h3>
+                <!-- Sizning Formspree havolangiz -->
+                <form action="https://formspree.io/f/xqevyebp" method="POST">
+                    <!-- Xabar yuborilgach, Bosh sahifaga qaytish uchun -->
+                    <input type="hidden" name="_next" value="http://jade-mochi-40b69c.netlify.app/index.html?status=success">
+                    <div class="form-group">
+                        <label for="service">Qaysi xizmat qiziqtiryapti?</label>
+                        <select id="service" name="xizmat">
+                            <option value="umumiy-savol">Umumiy savol</option>
+                            <option value="kelin-liboslari">Kelin Liboslari</option>
+                            <option value="oqshom-liboslari">Oqshom Liboslari</option>
+                            <option value="milliy-liboslar">Milliy Liboslar</option>
+                            <option value="tamirlash">Kiyimlarni Ta'mirlash</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="model">Tanlangan model (agar mavjud bo'lsa)</label>
+                        <input type="text" id="model" name="model">
+                    </div>
+                    <div class="form-group">
+                        <label for="name">Ismingiz</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Telefon raqamingiz</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+998 XX XXX XX XX">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email manzilingiz</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Xabaringiz</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn"><i class="fa-solid fa-paper-plane"></i> Yuborish</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer: Saytning quyi qismi -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Chevar.uz. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Bu skript "Xizmatlar" sahifasidan kelgan buyurtmani avtomatik tanlaydi
+        document.addEventListener('DOMContentLoaded', function() {
+            // Formani topib, maydonlarini tozalash (sahifa har safar yuklanganda)
+            const contactForm = document.querySelector('.contact-form form');
+            if (contactForm) {
+                contactForm.reset();
+            }
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const serviceParam = urlParams.get('xizmat');
+            const modelParam = urlParams.get('model');
+
+            if (serviceParam) {
+                const serviceSelect = document.getElementById('service');
+                if (serviceSelect) {
+                    serviceSelect.value = serviceParam;
+                }
+            }
+            if (modelParam) {
+                const modelInput = document.getElementById('model');
+                if (modelInput) {
+                    modelInput.value = modelParam;
+                }
+            }
+        });
+
+        // Scroll Animation Logic
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        const animatedElements = document.querySelectorAll('.animate-on-scroll');
+        animatedElements.forEach((el) => observer.observe(el));
+
+        // Tugmalar uchun Ripple (to'lqin) effekti
+        const buttons = document.querySelectorAll('.btn');
+        buttons.forEach(button => {
+            button.addEventListener('click', function (e) {
+                // Faqat chap tugma bosilishini tekshirish
+                if (e.button !== 0) return;
+
+                const rect = e.target.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                const ripples = document.createElement('span');
+                ripples.classList.add('ripple');
+                ripples.style.left = x + 'px';
+                ripples.style.top = y + 'px';
+                
+                this.appendChild(ripples);
+
+                setTimeout(() => {
+                    ripples.remove();
+                }, 600);
+            });
+        });
+    </script>
+</body>
+</html>
